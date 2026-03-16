@@ -1,8 +1,10 @@
 node_modules
 .next
+out
 .env
 .env.*
 !.env.example
+!.env.pages.example
 __pycache__
 *.pyc
 .pytest_cache
@@ -12,3 +14,4 @@ postgres_data
 infra/backups
 coverage
 .DS_Store
+.devcontainer/logs
