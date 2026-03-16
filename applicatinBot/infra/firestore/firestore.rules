@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /rotations/{weekId}/slots/{position} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /holds/{position} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /partners/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /rsvp/{docId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    match /unassigned_decisions/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /service_history/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /settings/{key} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

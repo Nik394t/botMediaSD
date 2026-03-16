@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  media-bot:
+    build: .
+    container_name: media_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=${TZ:-Europe/Moscow}
+      # Explicit flags your bot.py reads
+      - ALLOW_ADMIN_ASSIGNMENTS=${ALLOW_ADMIN_ASSIGNMENTS:-0}
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    # Optional healthcheck to know the bot loop is alive (simple tcp ping to Telegram is not possible; use a dummy command)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 5s
+      retries: 5

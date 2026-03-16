@@ -1,0 +1,8 @@
+{
+  "apiPort": 8080,
+  "firebaseProjectId": "your-project-id",
+  "firebaseCredentialsPath": "C:\\ServeOne\\secrets\\firebase-service-account.json",
+  "backendApiKey": "change-me-strong-key",
+  "authSessionDays": 30,
+  "cloudflaredPath": "cloudflared"
+}

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Регламент съёмки служения — 2 камеры + режиссёр</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111826;
+      --muted:#92a0b3;
+      --text:#e8eef7;
+      --accent:#4da3ff;
+      --border:rgba(255,255,255,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:linear-gradient(180deg, #070a0f 0%, #0b0f14 40%, #070a0f 100%);
+      color:var(--text);
+      line-height:1.45;
+    }
+    header{
+      padding:28px 18px 14px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    h1{font-size:20px;margin:0 0 6px;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:13px;margin:0}
+    .wrap{max-width:1100px;margin:0 auto;padding:14px 18px 40px}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 14px}
+    .tab{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.02);
+      color:var(--text);
+      padding:10px 12px;border-radius:12px;cursor:pointer;
+      font-weight:700;font-size:13px;transition:.15s ease;user-select:none
+    }
+    .tab:hover{border-color:rgba(77,163,255,.35)}
+    .tab.active{
+      background:rgba(77,163,255,.12);
+      border-color:rgba(77,163,255,.45);
+      box-shadow:0 0 0 2px rgba(77,163,255,.12) inset;
+    }
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media (min-width: 900px){.grid{grid-template-columns:1.1fr .9fr}}
+    .card{
+      background:rgba(17,24,38,.72);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25)
+    }
+    .card h2{font-size:15px;margin:0 0 8px}
+    .hint{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+    .pill{
+      display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;
+      border:1px solid var(--border);color:var(--muted);
+      margin-right:6px;margin-bottom:6px;background:rgba(255,255,255,.02)
+    }
+    ul{margin:8px 0 0 18px;padding:0}
+    li{margin:6px 0}
+    .k{font-weight:800;color:#cfe5ff}
+    .rule{
+      border-left:3px solid rgba(77,163,255,.55);
+      padding:10px 12px;background:rgba(77,163,255,.08);
+      border-radius:12px;margin-top:10px
+    }
+    .small{font-size:12.5px;color:var(--muted)}
+    .hr{height:1px;background:var(--border);margin:12px 0}
+    .hidden{display:none}
+    .checklist label{
+      display:flex;gap:10px;align-items:flex-start;
+      padding:8px 10px;border:1px solid var(--border);
+      border-radius:14px;margin:8px 0;background:rgba(255,255,255,.02)
+    }
+    .checklist input{margin-top:2px}
+    .footer{margin-top:14px;color:var(--muted);font-size:12px}
+    .print{
+      float:right;border:1px solid var(--border);
+      background:rgba(255,255,255,.02);color:var(--text);
+      padding:8px 10px;border-radius:12px;cursor:pointer;
+      font-weight:700;font-size:12px
+    }
+    .print:hover{border-color:rgba(255,255,255,.18)}
+    .gallery{display:grid;gap:10px;margin-top:10px}
+    @media (min-width: 900px){.gallery{grid-template-columns:1fr}}
+    .imgcard{
+      border:1px solid var(--border);
+      border-radius:16px;
+      overflow:hidden;
+      background:rgba(255,255,255,.02)
+    }
+    .imgcard img{width:100%;display:block}
+    .cap{padding:10px 12px;color:var(--muted);font-size:12.5px}
+    @media print{
+      body{background:white;color:black}
+      .tab,.print{display:none!important}
+      .card{box-shadow:none;background:white;border:1px solid #ddd}
+      .pill{border:1px solid #ddd;color:#333;background:white}
+      .hint,.small,.footer,.cap{color:#333}
+      .rule{background:#f3f7ff;border-left-color:#2f6fff}
+      header,.wrap{max-width:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="print" onclick="window.print()">🖨️ Печать / PDF</button>
+    <h1>Регламент съёмки воскресного служения</h1>
+    <p class="sub">2 камеры на штативах (6K в конце зала слева от центра + 4K справа у стены) · Прославление → Проповедь</p>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Меню">
+      <div class="tab active" role="tab" tabindex="0" aria-selected="true" data-target="cam1">🎥 Камера 1 (6K) — Общий</div>
+      <div class="tab" role="tab" tabindex="0" aria-selected="false" data-target="cam2">🎥 Камера 2 (4K) — Ближние</div>
+      <div class="tab" role="tab" tabindex="0" aria-selected="false" data-target="director">🎬 Режиссёр/оператор переключений</div>
+    </div>
+
+    <!-- CAM 1 -->
+    <section id="cam1" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h2>Роль камеры 1 (6K)</h2>
+          <p class="hint">Стоит в конце зала чуть левее центра. Держит <span class="k">стабильный общий/полуобщий</span> кадр сцены. Это «дом» трансляции — зритель всегда понимает, где он находится.</p>
+          <div>
+            <span class="pill">Главная — ориентир</span>
+            <span class="pill">Минимум движения</span>
+            <span class="pill">Штатив</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2>Прославление</h2>
+          <ul>
+            <li><span class="k">Кадр:</span> общий/полуобщий сцены (команда прославления читается целиком).</li>
+            <li><span class="k">Стабильность:</span> держим ровно, без суеты — базовый кадр для большинства времени песни.</li>
+          </ul>
+
+          <div class="rule">
+            <div class="k">Правило по LED (обновлённое):</div>
+            <div class="small">Когда пастор говорит: «Откройте / посмотрите на экран» — <b>в эфир выводится общий план Камеры 1</b>. Камера остаётся в общем/полуобщем кадре сцены, чтобы <b>были видны места Писания на LED‑экране</b>, без отдельного зума или кадра только экрана.</div>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2>Проповедь</h2>
+          <ul>
+            <li><span class="k">Основной кадр:</span> общий/полуобщий пастора на сцене (без частых изменений).</li>
+            <li><span class="k">Когда пастор ходит:</span> мягко подстраиваем панорамой только если он выходит из кадра.</li>
+            <li><span class="k">Паузы / молитва:</span> остаёмся спокойным общим (камера 2 может давать ближний).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Примеры кадра (как должно быть)</h2>
+          <p class="hint">Это схемы‑шпаргалки. Пунктир — как «держать» кадр.</p>
+
+          <div class="gallery">
+            <div class="imgcard">
+              <img src="camera_examples/cam1_wide.png" alt="Камера 1 — общий план" />
+              <div class="cap">Камера 1: общий/полуобщий — основной «дом» трансляции.</div>
+            </div>
+            <div class="imgcard">
+              <img src="camera_examples/worship_wide.png" alt="Прославление — общий план" />
+              <div class="cap">Прославление: общий/полуобщий спокойно, без суеты.</div>
+            </div>
+          </div>
+
+          <div class="footer">Если сомневаешься — оставайся на этом общем плане.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAM 2 -->
+    <section id="cam2" class="panel hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>Роль камеры 2 (4K)</h2>
+          <p class="hint">Стоит справа у стены, диагональ на сцену. Дает <span class="k">ближние планы</span>, эмоции, глубину — но без клиповой суеты.</p>
+          <div>
+            <span class="pill">Эмоция и близость</span>
+            <span class="pill">Не переборщить</span>
+            <span class="pill">Штатив</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2>Прославление</h2>
+          <ul>
+            <li><span class="k">Кадры:</span> боковой полуобщий, отдельные участники, руки/микрофон, инструмент.</li>
+            <li><span class="k">Зал:</span> 1–2 коротких спокойных включения за песню (без «обзора»).</li>
+          </ul>
+
+          <div class="hr"></div>
+
+          <h2>Проповедь</h2>
+          <ul>
+            <li><span class="k">Основной кадр:</span> поясной/грудной пастора (жесты, эмоции).</li>
+            <li><span class="k">Когда пастор говорит про экран:</span> держим пастора (не ищем LED).</li>
+            <li><span class="k">Молитва:</span> камера 2 — приоритет (ближний, без движения).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Примеры кадра (как должно быть)</h2>
+          <p class="hint">Средний — основной. Крупный — только на ключевой мысли, очень спокойно.</p>
+
+          <div class="gallery">
+            <div class="imgcard">
+              <img src="camera_examples/cam2_medium_side.png" alt="Камера 2 — средний план" />
+              <div class="cap">Камера 2: средний (поясной) — объяснение, рассуждение.</div>
+            </div>
+            <div class="imgcard">
+              <img src="camera_examples/cam2_close_side.png" alt="Камера 2 — крупный план" />
+              <div class="cap">Камера 2: крупный — коротко на ключевой мысли.</div>
+            </div>
+            <div class="imgcard">
+              <img src="camera_examples/cam2_detail.png" alt="Камера 2 — деталь" />
+              <div class="cap">Деталь — только в переходах (кратко, без суеты).</div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2>Анти‑примеры (как НЕ надо)</h2>
+          <div class="gallery">
+            <div class="imgcard">
+              <img src="camera_examples/bad_headroom.png" alt="Плохо — пустота сверху" />
+              <div class="cap">Плохо: слишком много пустоты сверху — зрителю некомфортно.</div>
+            </div>
+            <div class="imgcard">
+              <img src="camera_examples/bad_cut.png" alt="Плохо — срезы" />
+              <div class="cap">Плохо: срезы лица/рук — кадр выглядит «криво».</div>
+            </div>
+          </div>
+
+          <div class="footer">Камера 2 украшает эфир, но должна быть дисциплинированной.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTOR -->
+    <section id="director" class="panel hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>Сценарий переключений (режиссёр/оператор)</h2>
+          <p class="hint">Цель — вести зрителя спокойно. Переключение должно быть <span class="k">по смыслу</span>, а не «чтобы было динамичнее».</p>
+
+          <div>
+            <span class="pill">Смысл → переключение</span>
+            <span class="pill">Редко, но вовремя</span>
+            <span class="pill">Не щёлкать часто</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2>Прославление — базовая логика</h2>
+          <ul>
+            <li><span class="k">Куплет:</span> Камера 1 (общий)</li>
+            <li><span class="k">Припев:</span> Камера 2 (ближний/бок) → возврат на Камеру 1</li>
+            <li><span class="k">Инструментал/переход:</span> Камера 2 (детали) или коротко зал</li>
+          </ul>
+
+          <div class="hr"></div>
+
+          <h2>Проповедь — базовая логика</h2>
+          <ul>
+            <li><span class="k">Старт / основная линия:</span> Камера 1</li>
+            <li><span class="k">Объяснение / пример:</span> Камера 2</li>
+            <li><span class="k">Ключевая фраза:</span> Камера 1</li>
+          </ul>
+
+          <div class="rule">
+            <div class="k">Правило по LED (обновлённое):</div>
+            <div class="small">На «Откройте / посмотрите на экран» <b>переключаемся на общий план Камеры 1</b>. Это основной кадр, в котором <b>читабельно виден LED с местами Писания</b>. Камера 2 в этот момент не ищет экран и остаётся на пасторе как резерв.</div>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2>Молитва</h2>
+          <ul>
+            <li><span class="k">Основной:</span> Камера 2 (спокойный ближний)</li>
+            <li><span class="k">Резерв:</span> Камера 1 (общий)</li>
+            <li><span class="k">Правило:</span> минимум переключений, никаких движений камеры</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Чек‑лист режиссёра</h2>
+          <div class="checklist">
+            <label><input type="checkbox">Я переключаюсь по смыслу (мысль/акцент/переход)</label>
+            <label><input type="checkbox">Не щёлкаю камеры «ради динамики»</label>
+            <label><input type="checkbox">На «посмотрите на экран» держу стандартный кадр (обычно Камера 1 общий)</label>
+            <label><input type="checkbox">На молитве держу один спокойный кадр</label>
+            <label><input type="checkbox">Если сомневаюсь — остаюсь на Камере 1</label>
+          </div>
+
+          <div class="footer">Лучший эфир — когда переключения почти не замечаются.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const panels = Array.from(document.querySelectorAll('.panel'));
+
+    function activate(targetId){
+      tabs.forEach(t=>{
+        const isActive = t.dataset.target === targetId;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      panels.forEach(p=>p.classList.toggle('hidden', p.id !== targetId));
+    }
+
+    tabs.forEach(t=>{
+      t.addEventListener('click', ()=>activate(t.dataset.target));
+      t.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          activate(t.dataset.target);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

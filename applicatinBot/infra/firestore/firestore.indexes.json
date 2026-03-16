@@ -1,0 +1,21 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "partners",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {"fieldPath": "week_id", "order": "ASCENDING"},
+        {"fieldPath": "position", "order": "ASCENDING"}
+      ]
+    },
+    {
+      "collectionGroup": "unassigned_decisions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {"fieldPath": "week_id", "order": "ASCENDING"},
+        {"fieldPath": "user_id", "order": "ASCENDING"}
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

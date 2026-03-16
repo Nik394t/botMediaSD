@@ -1,0 +1,168 @@
+ 
+  "people": [
+    {
+      "id": "bd1",
+      "name": "Николай",
+      "day": 13,
+      "month": 10,
+      "year": 2001,
+      "gender": "m",
+      "exclude_admin_ids": [
+        5079057644
+      ],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd2",
+      "name": "Альмира",
+      "day": 4,
+      "month": 10,
+      "year": 2002,
+      "gender": "f",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd3",
+      "name": "Гоша",
+      "day": 22,
+      "month": 2,
+      "year": 2003,
+      "gender": "m",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd4",
+      "name": "Галя",
+      "day": 8,
+      "month": 2,
+      "year": 2008,
+      "gender": "f",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd5",
+      "name": "Тигран",
+      "day": 29,
+      "month": 8,
+      "year": 2000,
+      "gender": "m",
+      "exclude_admin_ids": [
+        5186774122
+      ],
+      "exclude_admin_usernames": [
+        "Crucified_withChrist"
+      ],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd6",
+      "name": "Никита",
+      "day": 26,
+      "month": 9,
+      "year": null,
+      "gender": "m",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd7",
+      "name": "Богдан",
+      "day": 24,
+      "month": 9,
+      "year": 2004,
+      "gender": "m",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd8",
+      "name": "Сергей Николаевич",
+      "day": 10,
+      "month": 6,
+      "year": null,
+      "gender": "m",
+      "exclude_admin_ids": [
+        1115003744
+      ],
+      "exclude_admin_names": [
+        "Сергей Николаевич"
+      ],
+      "exclude_admin_usernames": []
+    },
+    {
+      "id": "bd9",
+      "name": "Игорь",
+      "day": 21,
+      "month": 9,
+      "year": 2002,
+      "gender": "m",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd10",
+      "name": "Евгений",
+      "day": 27,
+      "month": 1,
+      "year": 2002,
+      "gender": "m",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd11",
+      "name": "Егор",
+      "day": 27,
+      "month": 12,
+      "year": 2000,
+      "gender": "m",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd12",
+      "name": "Даня",
+      "day": 29,
+      "month": 5,
+      "year": 2004,
+      "gender": "m",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd13",
+      "name": "Арсений",
+      "day": 11,
+      "month": 10,
+      "year": 2009,
+      "gender": "m",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    },
+    {
+      "id": "bd14",
+      "name": "Лиза",
+      "day": 9,
+      "month": 3,
+      "year": null,
+      "gender": "f",
+      "exclude_admin_ids": [],
+      "exclude_admin_usernames": [],
+      "exclude_admin_names": []
+    }
+  ]
+}
