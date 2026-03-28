@@ -1,0 +1,107 @@
+name: telegram-bot-deploy-windows
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.dockerignore'
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - 'README.md'
+      - 'bot.py'
+      - 'requirements.txt'
+      - 'redeploy.sh'
+      - 'config/**'
+      - '.github/workflows/telegram-bot-deploy-windows.yml'
+      - 'deploy_bot_from_github.ps1'
+      - '.env.example'
+  workflow_dispatch:
+
+concurrency:
+  group: telegram-bot-deploy-windows
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Bot checks
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m py_compile bot.py
+
+      - name: Create deploy archive
+        run: |
+          tar -czf /tmp/telegram-bot.tar.gz \
+            .dockerignore \
+            Dockerfile \
+            docker-compose.yml \
+            README.md \
+            bot.py \
+            requirements.txt \
+            redeploy.sh \
+            .env.example \
+            config \
+            deploy_bot_from_github.ps1
+
+      - name: Start ssh-agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.TG_BOT_DEPLOY_SSH_KEY }}
+
+      - name: Add known hosts
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.TG_BOT_DEPLOY_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Upload archive to Windows server
+        run: |
+          scp -P "${{ secrets.TG_BOT_DEPLOY_PORT }}" /tmp/telegram-bot.tar.gz \
+            "${{ secrets.TG_BOT_DEPLOY_USER }}@${{ secrets.TG_BOT_DEPLOY_HOST }}:telegram-bot.tar.gz"
+
+      - name: Deploy on Windows server
+        run: |
+          ssh -p "${{ secrets.TG_BOT_DEPLOY_PORT }}" "${{ secrets.TG_BOT_DEPLOY_USER }}@${{ secrets.TG_BOT_DEPLOY_HOST }}" "powershell -NoProfile -ExecutionPolicy Bypass -Command -" <<'EOFSSH'
+          $ErrorActionPreference = 'Stop'
+          $projectPath = '${{ secrets.TG_BOT_DEPLOY_PATH }}'
+          $archivePath = Join-Path $HOME 'telegram-bot.tar.gz'
+          $stagePath = Join-Path $env:TEMP 'telegram-bot-deploy-stage'
+
+          if (Test-Path $stagePath) {
+              Remove-Item -Path $stagePath -Recurse -Force
+          }
+
+          New-Item -ItemType Directory -Force -Path $stagePath | Out-Null
+          New-Item -ItemType Directory -Force -Path $projectPath | Out-Null
+
+          tar -xzf $archivePath -C $stagePath
+          if ($LASTEXITCODE -ne 0) {
+              throw 'Failed to unpack Telegram bot deploy archive on the server.'
+          }
+
+          $deployScript = Join-Path $stagePath 'deploy_bot_from_github.ps1'
+          if (-not (Test-Path $deployScript)) {
+              throw ("Deploy script not found in archive: {0}" -f $deployScript)
+          }
+
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -ProjectPath $projectPath -StagePath $stagePath -Rebuild
+          if ($LASTEXITCODE -ne 0) {
+              throw ("deploy_bot_from_github.ps1 exited with code {0}" -f $LASTEXITCODE)
+          }
+
+          Remove-Item -Path $archivePath -Force -ErrorAction SilentlyContinue
+          Remove-Item -Path $stagePath -Recurse -Force -ErrorAction SilentlyContinue
+          EOFSSH
