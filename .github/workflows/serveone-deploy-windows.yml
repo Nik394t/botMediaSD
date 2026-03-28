@@ -1,0 +1,112 @@
+name: serveone-deploy-windows
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'web_app/**'
+      - '.github/workflows/serveone-deploy-windows.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: serveone-deploy-windows
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: web_app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web_app/frontend/package-lock.json
+
+      - name: Frontend checks
+        working-directory: web_app/frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Backend checks
+        working-directory: web_app/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m compileall app
+          python -m py_compile ../infra/scripts/smoke-test.py
+
+      - name: Create deploy archive
+        working-directory: /home/runner/work/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+        run: |
+          git archive --format=tar.gz --output /tmp/serveone-web_app.tar.gz HEAD:web_app
+
+      - name: Start ssh-agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: Add known hosts
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Upload archive to Windows server
+        run: |
+          scp -P "${{ secrets.DEPLOY_PORT }}" /tmp/serveone-web_app.tar.gz \
+            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:serveone-web_app.tar.gz"
+
+      - name: Deploy on Windows server
+        run: |
+          ssh -p "${{ secrets.DEPLOY_PORT }}" "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "powershell -NoProfile -ExecutionPolicy Bypass -Command -" <<'EOFSSH'
+          $ErrorActionPreference = 'Stop'
+          $projectPath = '${{ secrets.DEPLOY_PATH }}'
+          $archivePath = Join-Path $HOME 'serveone-web_app.tar.gz'
+          $stagePath = Join-Path $env:TEMP 'serveone-deploy-stage'
+
+          if (Test-Path $stagePath) {
+              Remove-Item -Path $stagePath -Recurse -Force
+          }
+
+          New-Item -ItemType Directory -Force -Path $stagePath | Out-Null
+          New-Item -ItemType Directory -Force -Path $projectPath | Out-Null
+
+          tar -xzf $archivePath -C $stagePath
+          if ($LASTEXITCODE -ne 0) {
+              throw 'Failed to unpack deploy archive on the server.'
+          }
+
+          robocopy $stagePath $projectPath /MIR /XD logs .server-state .git /XF .env.server | Out-Null
+          if ($LASTEXITCODE -ge 8) {
+              throw ("robocopy failed with exit code {0}" -f $LASTEXITCODE)
+          }
+
+          Remove-Item -Path $archivePath -Force -ErrorAction SilentlyContinue
+          Remove-Item -Path $stagePath -Recurse -Force -ErrorAction SilentlyContinue
+
+          $deployScript = Join-Path $projectPath 'deploy_from_github.ps1'
+          if (-not (Test-Path $deployScript)) {
+              throw ("Deploy script not found: {0}" -f $deployScript)
+          }
+
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -ProjectPath $projectPath -Rebuild
+          if ($LASTEXITCODE -ne 0) {
+              throw ("deploy_from_github.ps1 exited with code {0}" -f $LASTEXITCODE)
+          }
+          EOFSSH

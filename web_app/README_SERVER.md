@@ -369,3 +369,40 @@ Windows-контур не требует устанавливать Node.js и P
 - удалось ли создать firewall rule
 - удалось ли настроить UPnP
 - какой URL пробовать локально, по LAN и снаружи
+
+## GitHub Deploy
+
+В репозитории добавлен workflow:
+- `/Users/pro/Desktop/ЗАВЕРШЕННЫЕ ПРОЕКТЫ/bot_mediaSD/.github/workflows/serveone-deploy-windows.yml`
+
+Он делает следующее:
+- прогоняет frontend/backend проверки для `web_app`
+- архивирует только папку `web_app`
+- копирует её на Windows-сервер по SSH
+- обновляет файлы проекта без затирания `.env.server`, `logs`, `.server-state`
+- запускает `deploy_from_github.ps1`, который вызывает `start_server.ps1 -Rebuild`
+
+На сервере должен быть один раз выполнен ручной setup:
+- `setup_server.bat`
+
+Нужные GitHub Secrets:
+- `DEPLOY_HOST`
+- `DEPLOY_PORT`
+- `DEPLOY_USER`
+- `DEPLOY_SSH_KEY`
+- `DEPLOY_KNOWN_HOSTS`
+- `DEPLOY_PATH`
+
+Рекомендуемые значения:
+- `DEPLOY_PORT`: `22`
+- `DEPLOY_PATH`: например `D:\web_app`
+
+Как получить `DEPLOY_KNOWN_HOSTS`:
+- на своей машине выполнить `ssh-keyscan -p 22 <server-ip>`
+- результат целиком сохранить в secret
+
+Что важно на Windows-сервере:
+- установлен и запущен OpenSSH Server
+- вход по ключу работает для пользователя из `DEPLOY_USER`
+- проект уже лежит в `DEPLOY_PATH`
+- первичная подготовка уже выполнена вручную через `setup_server.bat`
