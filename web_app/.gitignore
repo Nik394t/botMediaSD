@@ -5,6 +5,7 @@ out
 .env.*
 !.env.example
 !.env.pages.example
+!.env.server.example
 __pycache__
 *.pyc
 .pytest_cache
@@ -15,3 +16,9 @@ infra/backups
 coverage
 .DS_Store
 .devcontainer/logs
+.runtime-data
+.runtime-logs
+logs/*
+!logs/.gitkeep
+.server-state/*
+!.server-state/.gitkeep
